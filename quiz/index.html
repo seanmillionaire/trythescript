@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>1-Minute 7-Minute Script Quiz</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','1586097145783190');fbq('init','878451855254470');fbq('track','PageView');
+</script>
+<script defer src="/assets/sa-analytics.js" data-analytics-host="trythescript.com" data-analytics-path="/quiz/" data-analytics-title="1-Minute 7-Minute Script Quiz" data-analytics-privacy="https://hypnoticmeditations.ai/about/policy.html"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .quiz-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 22px 30px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e5e7eb;
+  }
+  .progress-track {
+    width: 100%;
+    height: 5px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 25%;
+    background: #ed6a29;
+    border-radius: 999px;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hook {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #111827;
+    margin-bottom: 14px;
+  }
+  .hook u {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .question {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #111827;
+    margin-bottom: 22px;
+  }
+  .face-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .face-card {
+    appearance: none;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px 10px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .face-card:hover {
+    transform: translateY(-2px);
+    border-color: #ed6a29;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+  .face-card:active {
+    transform: scale(0.98);
+  }
+  .face-card img {
+    width: 100%;
+    max-width: 148px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    background: #ffffff;
+  }
+  .face-card span {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .opt-btn {
+    appearance: none;
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 15px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.35;
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .opt-btn:hover {
+    border-color: #ed6a29;
+    background: #f9fafb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .opt-btn:active {
+    transform: scale(0.99);
+  }
+  .radio-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #9ca3af;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .opt-btn:hover .radio-dot {
+    border-color: #ed6a29;
+  }
+  .quiz-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #6b7280;
+  }
+  .back-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+  .back-btn:hover { color: #111827; }
+  .back-btn[hidden] { visibility: hidden; }
+  .loading-state {
+    text-align: center;
+    padding: 28px 10px;
+  }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #ed6a29;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 420px) {
+    .quiz-card { padding: 22px 16px 24px; }
+    .question { font-size: 23px; }
+    .face-grid { gap: 10px; }
+    .face-card { padding: 10px 8px 12px; }
+    .face-card span { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+  <main class="quiz-card" aria-live="polite">
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="hook">Take This 1-Minute Quiz To <u>Unlock Your 7-Minute Script Video!</u></p>
+    <div id="quiz-stage"></div>
+    <div class="quiz-footer">
+      <button type="button" class="back-btn" id="back-btn" hidden>← Back</button>
+      <span id="step-counter">1 of 4</span>
+    </div>
+  </main>
+
+  <script>
+    const DESTINATION = "/watch";
+    const QUESTIONS = [
+      {
+        key: "age",
+        type: "faces",
+        title: "How old are you? \ud83e\udd14",
+        options: [
+          { label: "Under 40", value: "under-40", img: "/assets/quiz/age-under40.jpg" },
+          { label: "40\u201349", value: "40-49", img: "/assets/quiz/age-40-49.jpg" },
+          { label: "50\u201359", value: "50-59", img: "/assets/quiz/age-50-59.jpg" },
+          { label: "60+", value: "60-plus", img: "/assets/quiz/age-60plus.jpg" }
+        ]
+      },
+      {
+        key: "goal",
+        type: "list",
+        title: "What are you focused on right now?",
+        options: [
+          { label: "Building a steady online income", value: "steady-income" },
+          { label: "Replacing my 9-to-5 paycheck", value: "replace-9to5" },
+          { label: "Paying off debt & breathing easier", value: "debt-freedom" },
+          { label: "Creating more time with family", value: "family-time" }
+        ]
+      },
+      {
+        key: "block",
+        type: "list",
+        title: "What slows you down most?",
+        options: [
+          { label: "Overthinking before I start", value: "overthinking" },
+          { label: "Too much advice, no clear next step", value: "no-clear-step" },
+          { label: "Starting strong, then losing momentum", value: "losing-momentum" },
+          { label: "Not enough quiet time to focus", value: "no-time" }
+        ]
+      },
+      {
+        key: "ready",
+        type: "list",
+        title: "Do you have 7 minutes tonight before bed?",
+        options: [
+          { label: "Yes, I'm ready tonight", value: "tonight" },
+          { label: "Yes, I can try it this week", value: "this-week" },
+          { label: "I prefer morning listening", value: "morning" },
+          { label: "Just want to watch the video first", value: "watch-first" }
+        ]
+      }
+    ];
+
+    const state = { step: 0, answers: {} };
+    const stage = document.getElementById('quiz-stage');
+    const fill = document.getElementById('progress-fill');
+    const backBtn = document.getElementById('back-btn');
+    const counter = document.getElementById('step-counter');
+
+    function render() {
+      if (state.step >= QUESTIONS.length) {
+        fill.style.width = '100%';
+        backBtn.hidden = true;
+        counter.textContent = '';
+        stage.innerHTML = '<div class="loading-state"><div class="spinner"></div><h1 class="question" style="font-size:22px;margin-bottom:8px;">Matching your best next step...</h1><p style="color:#6b7280;font-size:15px;">Taking you to Sean\'s video now.</p></div>';
+        try {
+          if (window.fbq) window.fbq('track', 'Lead');
+        } catch (_) {}
+        const url = new URL(DESTINATION, window.location.origin);
+        const incoming = new URLSearchParams(window.location.search);
+        incoming.forEach((val, key) => { url.searchParams.set(key, val); });
+        for (const [k, v] of Object.entries(state.answers)) {
+          url.searchParams.set(k, v);
+        }
+        setTimeout(() => { window.location.href = url.toString(); }, 450);
+        return;
+      }
+
+      const q = QUESTIONS[state.step];
+      fill.style.width = Math.round(((state.step + 1) / QUESTIONS.length) * 100) + '%';
+      backBtn.hidden = state.step === 0;
+      counter.textContent = (state.step + 1) + ' of ' + QUESTIONS.length;
+
+      let html = '<h1 class="question">' + q.title + '</h1>';
+      if (q.type === 'faces') {
+        html += '<div class="face-grid">';
+        q.options.forEach((opt, i) => {
+          html += '<button type="button" class="face-card" data-idx="' + i + '">'
+            + '<img src="' + opt.img + '" alt="' + opt.label + '">'
+            + '<span>' + opt.label + '</span>'
+            + '</button>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="options">';
+        q.options.forEach((opt, i) => {
+          html += '<button type="button" class="opt-btn" data-idx="' + i + '">'
+            + '<span class="radio-dot" aria-hidden="true"></span>'
+            + '<span>' + opt.label + '</span>'
+            + '</button>';
+        });
+        html += '</div>';
+      }
+      stage.innerHTML = html;
+
+      stage.querySelectorAll('button[data-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const opt = q.options[Number(btn.dataset.idx)];
+          state.answers[q.key] = opt.value;
+          state.step += 1;
+          render();
+        });
+      });
+    }
+
+    backBtn.addEventListener('click', () => {
+      if (state.step > 0) {
+        state.step -= 1;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

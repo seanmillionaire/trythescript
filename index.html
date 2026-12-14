@@ -198,7 +198,7 @@
           <div class="eyebrow"><span class="dot" aria-hidden="true"></span>A simple 7-minute script for your money mindset</div>
           <h1 id="hero-title">Visualize Your Dream Life <span>In Seven Minutes Before Bed</span></h1>
           <p class="lead">Already working online? Picture the income goal that keeps carrying over and what it would mean for your family. Pick one move for tomorrow.</p>
-          <a class="primary watch-link" href="/watch">WATCH SEAN EXPLAIN THE SCRIPT <span aria-hidden="true">→</span></a>
+          <a class="primary quiz-link" href="/quiz/">WATCH SEAN EXPLAIN THE SCRIPT <span aria-hidden="true">→</span></a>
           <p class="micro">Watch the free video · Learn the simple 7-minute practice</p>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -281,6 +281,8 @@
       var query=window.location.search||'';
       var links=document.querySelectorAll('a.watch-link');
       for(var i=0;i<links.length;i++){links[i].href='/watch'+query;}
+      var qlinks=document.querySelectorAll('a.quiz-link');
+      for(var j=0;j<qlinks.length;j++){qlinks[j].href='/quiz/'+query;}
     })();
   </script>
 </body>
