@@ -43,7 +43,7 @@
   }
   .progress-fill {
     height: 100%;
-    width: 25%;
+    width: 20%;
     background: #ed6a29;
     border-radius: 999px;
     transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -186,6 +186,75 @@
     margin: 0 auto 14px;
     animation: spin 0.7s linear infinite;
   }
+  .optin-sub {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #4b5563;
+    margin: -10px auto 18px;
+    max-width: 390px;
+  }
+  .optin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .optin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+  }
+  .optin-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+  }
+  .optin-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #111827;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .optin-input:focus {
+    outline: none;
+    border-color: #ed6a29;
+    box-shadow: 0 0 0 3px rgba(237, 106, 41, 0.16);
+  }
+  .optin-submit {
+    appearance: none;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 4px;
+    padding: 15px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #ed6a29;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(237, 106, 41, 0.28);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .optin-submit:hover { filter: brightness(0.95); transform: translateY(-1px); }
+  .optin-submit:active { transform: scale(0.99); }
+  .optin-submit:disabled { opacity: 0.72; cursor: wait; transform: none; }
+  .optin-note {
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  .optin-note a { color: #374151; text-decoration: underline; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (max-width: 420px) {
     .quiz-card { padding: 22px 16px 24px; }
@@ -199,11 +268,11 @@
 <body>
   <main class="quiz-card" aria-live="polite">
     <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
-    <p class="hook">Take This 1-Minute Quiz To <u>Unlock Your 7-Minute Script Video!</u></p>
+    <p class="hook" id="quiz-hook">Take This 1-Minute Quiz To <u>Unlock Your 7-Minute Script Video!</u></p>
     <div id="quiz-stage"></div>
     <div class="quiz-footer">
       <button type="button" class="back-btn" id="back-btn" hidden>← Back</button>
-      <span id="step-counter">1 of 4</span>
+      <span id="step-counter">1 of 5</span>
     </div>
   </main>
 
@@ -258,33 +327,86 @@
 
     const state = { step: 0, answers: {} };
     const stage = document.getElementById('quiz-stage');
+    const hook = document.getElementById('quiz-hook');
     const fill = document.getElementById('progress-fill');
     const backBtn = document.getElementById('back-btn');
     const counter = document.getElementById('step-counter');
+    const totalSteps = QUESTIONS.length + 1;
+    const defaultHookHtml = hook.innerHTML;
+
+    function buildDestinationUrl() {
+      const url = new URL(DESTINATION, window.location.origin);
+      const incoming = new URLSearchParams(window.location.search);
+      incoming.forEach((val, key) => { url.searchParams.set(key, val); });
+      for (const [k, v] of Object.entries(state.answers)) {
+        url.searchParams.set(k, v);
+      }
+      url.searchParams.set('source', 'script-lead');
+      return url.toString();
+    }
+
+    function renderOptin() {
+      const targetUrl = buildDestinationUrl();
+      fill.style.width = '100%';
+      hook.innerHTML = '&#9989; Quiz Complete &mdash; <u>One Last Step!</u>';
+      backBtn.hidden = false;
+      counter.textContent = 'Final step';
+
+      stage.innerHTML = ''
+        + '<h1 class="question" style="font-size:24px;margin-bottom:18px;">Where should we send your 7-Minute Script video? &#128233;</h1>'
+        + '<p class="optin-sub">Enter your first name and email below to unlock Sean\'s private video right away.</p>'
+        + '<form class="optin-form" id="quiz-optin-form" method="post" accept-charset="UTF-8" action="https://www.aweber.com/scripts/addlead.pl">'
+        +   '<input type="hidden" name="meta_web_form_id" value="184900578">'
+        +   '<input type="hidden" name="listname" value="awlist6889085">'
+        +   '<input type="hidden" name="meta_adtracking" value="trythescript_quiz">'
+        +   '<input type="hidden" name="meta_tags" value="script,lead">'
+        +   '<input type="hidden" name="meta_message" value="1">'
+        +   '<input type="hidden" name="meta_required" value="name,email">'
+        +   '<input type="hidden" name="meta_forward_vars" value="0">'
+        +   '<input type="hidden" name="redirect" id="optin-redirect">'
+        +   '<input type="hidden" name="meta_redirect_onlist" id="optin-redirect-onlist">'
+        +   '<div class="optin-field">'
+        +     '<label class="optin-label" for="optin-name">First Name</label>'
+        +     '<input class="optin-input" id="optin-name" type="text" name="name" autocomplete="given-name" placeholder="Enter your first name..." maxlength="100" required pattern=".*\\S.*">'
+        +   '</div>'
+        +   '<div class="optin-field">'
+        +     '<label class="optin-label" for="optin-email">Email Address</label>'
+        +     '<input class="optin-input" id="optin-email" type="email" name="email" autocomplete="email" placeholder="Enter your best email..." maxlength="254" required>'
+        +   '</div>'
+        +   '<button type="submit" class="optin-submit" id="optin-submit">Watch The Free Video &rarr;</button>'
+        +   '<p class="optin-note">&#128274; Free to watch &middot; Unsubscribe anytime &middot; <a href="https://hypnoticmeditations.ai/about/policy.html" target="_blank" rel="noopener">Privacy policy</a></p>'
+        + '</form>';
+
+      const form = document.getElementById('quiz-optin-form');
+      const submitBtn = document.getElementById('optin-submit');
+      document.getElementById('optin-redirect').value = targetUrl;
+      document.getElementById('optin-redirect-onlist').value = targetUrl;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const freshUrl = buildDestinationUrl();
+        document.getElementById('optin-redirect').value = freshUrl;
+        document.getElementById('optin-redirect-onlist').value = freshUrl;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Unlocking your video...';
+        try {
+          if (window.fbq) window.fbq('track', 'Lead', { content_name: 'The 7-Minute Script Quiz Opt-In' });
+        } catch (_) {}
+        setTimeout(() => { HTMLFormElement.prototype.submit.call(form); }, 180);
+      });
+    }
 
     function render() {
       if (state.step >= QUESTIONS.length) {
-        fill.style.width = '100%';
-        backBtn.hidden = true;
-        counter.textContent = '';
-        stage.innerHTML = '<div class="loading-state"><div class="spinner"></div><h1 class="question" style="font-size:22px;margin-bottom:8px;">Matching your best next step...</h1><p style="color:#6b7280;font-size:15px;">Taking you to Sean\'s video now.</p></div>';
-        try {
-          if (window.fbq) window.fbq('track', 'Lead');
-        } catch (_) {}
-        const url = new URL(DESTINATION, window.location.origin);
-        const incoming = new URLSearchParams(window.location.search);
-        incoming.forEach((val, key) => { url.searchParams.set(key, val); });
-        for (const [k, v] of Object.entries(state.answers)) {
-          url.searchParams.set(k, v);
-        }
-        setTimeout(() => { window.location.href = url.toString(); }, 450);
+        renderOptin();
         return;
       }
 
       const q = QUESTIONS[state.step];
-      fill.style.width = Math.round(((state.step + 1) / QUESTIONS.length) * 100) + '%';
+      hook.innerHTML = defaultHookHtml;
+      fill.style.width = Math.round(((state.step + 1) / totalSteps) * 100) + '%';
       backBtn.hidden = state.step === 0;
-      counter.textContent = (state.step + 1) + ' of ' + QUESTIONS.length;
+      counter.textContent = (state.step + 1) + ' of ' + totalSteps;
 
       let html = '<h1 class="question">' + q.title + '</h1>';
       if (q.type === 'faces') {
