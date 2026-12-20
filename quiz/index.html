@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>1-Minute 7-Minute Script Quiz</title>
+<title>Try the 7-Minute Script | 60-Second Quiz</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init','1586097145783190');fbq('init','878451855254470');fbq('track','PageView');
 </script>
-<script defer src="/assets/sa-analytics.js" data-analytics-host="trythescript.com" data-analytics-path="/quiz/" data-analytics-title="1-Minute 7-Minute Script Quiz" data-analytics-privacy="https://hypnoticmeditations.ai/about/policy.html"></script>
+<script defer src="/assets/sa-analytics.js" data-analytics-host="trythescript.com" data-analytics-path="/quiz/" data-analytics-title="Try the 7-Minute Script | 60-Second Quiz" data-analytics-privacy="https://hypnoticmeditations.ai/about/policy.html"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -268,7 +268,7 @@
 <body>
   <main class="quiz-card" aria-live="polite">
     <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
-    <p class="hook" id="quiz-hook">Take This 1-Minute Quiz To <u>Get Your Results + Free Video Walkthrough!</u></p>
+    <p class="hook" id="quiz-hook">Answer 4 Quick Questions to <u>Try the 7-Minute Script</u></p>
     <div id="quiz-stage"></div>
     <div class="quiz-footer">
       <button type="button" class="back-btn" id="back-btn" hidden>← Back</button>
@@ -348,13 +348,13 @@
     function renderOptin() {
       const targetUrl = buildDestinationUrl();
       fill.style.width = '100%';
-      hook.innerHTML = '&#9989; Your Quiz Results Are Ready &mdash; <u>One Last Step!</u>';
+      hook.innerHTML = '&#9989; Your 7-Minute Script Match Is Ready! <u>One Last Step</u>';
       backBtn.hidden = false;
       counter.textContent = 'Final step';
 
       stage.innerHTML = ''
-        + '<h1 class="question" style="font-size:24px;margin-bottom:16px;">Where Should We Send Your Results + Free Video Walkthrough?</h1>'
-        + '<p class="optin-sub">Enter your first name and email below to get your personalized 7-Minute Script results and unlock the free video walkthrough on the next page.</p>'
+        + '<h1 class="question" style="font-size:24px;margin-bottom:16px;">Where Should We Send Your 7-Minute Script Access?</h1>'
+        + '<p class="optin-sub">Enter your first name and email below to see your personalized match and watch Sean explain the 7-Minute Script on the next page.</p>'
         + '<form class="optin-form" id="quiz-optin-form" method="post" accept-charset="UTF-8" action="https://www.aweber.com/scripts/addlead.pl">'
         +   '<input type="hidden" name="meta_web_form_id" value="184900578">'
         +   '<input type="hidden" name="listname" value="awlist6889085">'
@@ -373,8 +373,8 @@
         +     '<label class="optin-label" for="optin-email">Email Address</label>'
         +     '<input class="optin-input" id="optin-email" type="email" name="email" autocomplete="email" placeholder="Enter your best email..." maxlength="254" required>'
         +   '</div>'
-        +   '<button type="submit" class="optin-submit" id="optin-submit">Send My Results + Watch Video &rarr;</button>'
-        +   '<p class="optin-note">&#128274; Free results &amp; walkthrough &middot; Unsubscribe anytime &middot; <a href="https://hypnoticmeditations.ai/about/policy.html" target="_blank" rel="noopener">Privacy policy</a></p>'
+        +   '<button type="submit" class="optin-submit" id="optin-submit">Show Me the 7-Minute Script &rarr;</button>'
+        +   '<p class="optin-note">&#128274; Free 7-Minute Script access &middot; Unsubscribe anytime &middot; <a href="https://hypnoticmeditations.ai/about/policy.html" target="_blank" rel="noopener">Privacy policy</a></p>'
         + '</form>';
 
       const form = document.getElementById('quiz-optin-form');
@@ -388,7 +388,7 @@
         document.getElementById('optin-redirect').value = freshUrl;
         document.getElementById('optin-redirect-onlist').value = freshUrl;
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending results & unlocking video...';
+        submitBtn.textContent = 'Loading your 7-Minute Script...';
         try {
           if (window.fbq) window.fbq('track', 'Lead', { content_name: 'The 7-Minute Script Quiz Opt-In' });
         } catch (_) {}
