@@ -132,6 +132,45 @@
     </style>
 
     <!-- Watch-only checkout reveal: fresh 3-minute timer per page load. -->
+    <!-- Lead fires only after the new-subscriber redirect from the 7-minute-method AWeber form. -->
+    <script>
+    (function () {
+      'use strict';
+      if (location.protocol !== 'https:' || location.hostname !== 'trythescript.com' ||
+          !/^\/watch\/?$/.test(location.pathname)) return;
+      var url = new URL(location.href);
+      var marker = url.searchParams.get('sa_script_lead');
+      if (!marker) return;
+      // Remove the handoff token before any tracking library reads the page URL.
+      url.searchParams.delete('sa_script_lead');
+      try { history.replaceState(history.state, '', url.pathname + url.search + url.hash); }
+      catch (_) { return; }
+      var match = /^([a-z0-9]{7,12})\.([a-f0-9]{32})$/.exec(marker);
+      if (!match) return;
+      var created = parseInt(match[1], 36);
+      var age = Date.now() - created;
+      if (!Number.isFinite(age) || age < -60000 || age > 30 * 60 * 1000) return;
+      // Existing deferred funnel-events.js initializes this exact campaign pixel.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!window.__tryTheScriptManifestation516Loaded || typeof window.fbq !== 'function') return;
+        try {
+          var key = 'sa-script-lead-consumed-v1';
+          var records = JSON.parse(localStorage.getItem(key) || '{}');
+          if (!records || typeof records !== 'object' || Array.isArray(records)) records = {};
+          if (records[marker]) return;
+          var now = Date.now();
+          Object.keys(records).forEach(function (k) {
+            if (typeof records[k] !== 'number' || now - records[k] > 30 * 60 * 1000) delete records[k];
+          });
+          records[marker] = now;
+          localStorage.setItem(key, JSON.stringify(records));
+          window.fbq('trackSingle', '1181909070199516', 'Lead',
+            {content_name: '7-Minute Method Opt-In'},
+            {eventID: 'script-method-' + match[2]});
+        } catch (_) { /* storage blocked: skip rather than count an unrepeatable lead */ }
+      }, {once: true});
+    })();
+    </script>
     <!-- Facebook Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
