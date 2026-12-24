@@ -29,7 +29,7 @@
         var status = document.getElementById('script-offer-status');
         if (status) status.textContent = 'The full offer is now available below the video.';
       }
-      moveToOrder();
+      // Reveal without moving the viewport so playback is not interrupted.
       return;
     }
     timer = setTimeout(check, Math.min(left, 1000));
